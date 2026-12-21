@@ -1965,13 +1965,6 @@ enum class BlobGarbageCollectionPolicy {
   kUseDefault,
 };
 
-// Own the original user bounds across output files and subcompactions.
-// The picked SSTs can extend well beyond the requested range.
-struct TitanBlobBackfillRange {
-  std::string begin;
-  std::string end;
-};
-
 // CompactRangeOptions is used by CompactRange() call.
 struct CompactRangeOptions {
   // If true, no other compaction will run at the same time as this
@@ -2033,9 +2026,9 @@ struct CompactRangeOptions {
   // scenario.
   bool check_range_overlap_on_bottom_level = false;
 
-  // Mark a bounded operator request. Internal manual compactions leave this
-  // off.
-  bool titan_debug_compaction = false;
+  // Allow Titan's manual backfill policy for this operator request.
+  // Background maintenance can also call CompactRange and leaves this off.
+  bool titan_manual_backfill = false;
 };
 
 // IngestExternalFileOptions is used by IngestExternalFile()
