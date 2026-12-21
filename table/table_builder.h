@@ -155,6 +155,7 @@ struct TableBuilderOptions {
   // in the table options of the ioptions.table_factory
   bool skip_filters = false;
   const uint64_t cur_file_num;
+  std::shared_ptr<const TitanBlobBackfillRange> titan_blob_backfill_range;
 };
 
 // TableBuilder provides the interface used to build a Table

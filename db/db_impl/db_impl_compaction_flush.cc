@@ -2193,6 +2193,11 @@ Status DBImpl::RunManualCompaction(
         bg_cv_.SignalAll();
         continue;
       }
+      if (compact_range_options.titan_debug_compaction && begin && end) {
+        compaction->titan_blob_backfill_range =
+            std::make_shared<TitanBlobBackfillRange>(
+                TitanBlobBackfillRange{begin->ToString(), end->ToString()});
+      }
       ca = new CompactionArg;
       ca->db = this;
       ca->prepicked_compaction = new PrepickedCompaction;

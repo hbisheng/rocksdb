@@ -254,6 +254,8 @@ class Compaction {
   // Was this compaction triggered manually by the client?
   bool is_manual_compaction() const { return is_manual_compaction_; }
 
+  std::shared_ptr<const TitanBlobBackfillRange> titan_blob_backfill_range;
+
   std::string trim_ts() const { return trim_ts_; }
 
   // Used when allow_trivial_move option is set in
