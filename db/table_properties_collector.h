@@ -21,7 +21,6 @@ class IntTblPropCollector {
  public:
   virtual ~IntTblPropCollector() {}
   virtual Status Finish(UserCollectedProperties* properties) = 0;
-  virtual std::string FinishTitanBlobRawSizes() { return {}; }
 
   virtual const char* Name() const = 0;
 
@@ -72,9 +71,6 @@ class UserKeyTablePropertiesCollector : public IntTblPropCollector {
       : collector_(collector) {}
 
   virtual ~UserKeyTablePropertiesCollector() {}
-  std::string FinishTitanBlobRawSizes() override {
-    return collector_->FinishTitanBlobRawSizes();
-  }
 
   virtual Status InternalAdd(const Slice& key, const Slice& value,
                              uint64_t file_size) override;

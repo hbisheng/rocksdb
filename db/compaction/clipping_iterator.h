@@ -141,10 +141,6 @@ class ClippingIterator : public InternalIterator {
     return iter_->user_key();
   }
 
-  std::optional<uint32_t> GetTitanBlobRawSize() const override {
-    return iter_->GetTitanBlobRawSize();
-  }
-
   Slice value() const override {
     assert(valid_);
     return iter_->value();
